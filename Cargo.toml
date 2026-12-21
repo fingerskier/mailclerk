@@ -1,0 +1,37 @@
+[package]
+name = "mailclerk"
+version = "0.1.0"
+edition = "2021"
+description = "Rules-first email triage across IMAP accounts, with an AI-tunable rules file"
+license = "Apache-2.0"
+repository = "https://github.com/fingerskier/mailclerk"
+rust-version = "1.82"
+
+[[bin]]
+name = "mailclerk"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+directories = "6"
+getrandom = "0.3"
+imap = { version = "3.0.0-alpha.15", default-features = false, features = ["rustls-tls"] }
+mail-parser = "0.11"
+regex = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+toml = "0.9"
+ureq = { version = "3", features = ["json"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
